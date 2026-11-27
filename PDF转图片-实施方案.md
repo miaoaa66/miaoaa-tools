@@ -122,7 +122,7 @@ for (const pageNum of pages) {
 ```
 
 - A4@300DPI = 2481×3508 ≈ 35MB RGBA，pdf.js 内部峰值约 2–3 倍；串行 + 逐页释放保证同一时刻只有 1 张画布。
-- 预览只渲染前 12 张缩略图；结果 Blob 全部保留（ZIP 需要）。
+- 预览默认只渲染前 12 张缩略图，超过时可点「查看全部」展开全部页面（再点「收起」还原，`el-image` 懒加载）；结果 Blob 全部保留（ZIP 需要）。
 - 超过 50 页时 `ElMessageBox.confirm` 提示耗时与体积。
 
 ### 3.5 ZIP（store 模式，逐页喂）

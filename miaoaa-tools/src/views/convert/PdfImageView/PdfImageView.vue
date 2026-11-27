@@ -64,20 +64,24 @@
 
             <template v-else>
               <p v-if="stale" class="stale-tip">参数已修改，当前结果为旧参数生成</p>
-              <div class="result-grid">
+              <div ref="gridRef" class="result-grid">
                 <div v-for="(item, i) in previewResults" :key="item.page" class="result-card">
-                  <el-image :src="item.url" fit="contain" class="result-img" :preview-src-list="previewUrls"
+                  <el-image :src="item.url" fit="contain" class="result-img" lazy :preview-src-list="previewUrls"
                     :initial-index="i" preview-teleported hide-on-click-modal />
                   <div class="result-info">
                     <span>第 {{ item.page }} 页</span>
                     <span>{{ formatSize(item.size) }}</span>
-                    <el-button link type="primary" size="small" @click="downloadOne(i)">下载</el-button>
+                    <el-button link type="primary" size="small" @click="downloadOne(item)">下载</el-button>
                   </div>
                 </div>
               </div>
-              <p v-if="results.length > MAX_PREVIEW" class="more-tip">
-                共 {{ results.length }} 页，仅预览前 {{ MAX_PREVIEW }} 页
-              </p>
+              <div v-if="results.length > MAX_PREVIEW" class="more-bar">
+                <span class="more-tip">{{ moreTipText }}</span>
+                <el-button v-if="!showAll" type="primary" plain size="small" @click="toggleShowAll">
+                  查看全部 {{ results.length }} 页
+                </el-button>
+                <el-button v-else size="small" @click="toggleShowAll">收起</el-button>
+              </div>
               <p class="elapsed-tip">
                 耗时 {{ elapsedText }} · 合计 {{ formatSize(totalSize) }}
               </p>
@@ -112,7 +116,7 @@
             <el-form-item label="输出格式">
               <el-radio-group v-model="format">
                 <el-radio-button value="png">PNG</el-radio-button>
-                <el-radio-button value="jpeg">JPEG</el-radio-button>
+                <el-radio-button value="jpeg">JPG</el-radio-button>
                 <el-radio-button value="webp">WebP</el-radio-button>
               </el-radio-group>
             </el-form-item>
@@ -122,16 +126,23 @@
             </el-form-item>
 
             <el-form-item label="背景">
-              <el-switch v-model="transparent" :disabled="format === 'jpeg'" active-text="透明" inactive-text="白底" />
+              <el-radio-group v-model="backgroundModel" :disabled="format === 'jpeg'">
+                <el-radio-button :value="false">白底</el-radio-button>
+                <el-radio-button :value="true">透明</el-radio-button>
+              </el-radio-group>
+              <div v-if="format === 'jpeg'" class="hint">JPG 不支持透明通道，已按白底输出</div>
             </el-form-item>
 
             <el-form-item label="下载方式">
-              <el-switch v-model="zipOutput" :disabled="selectedPages.length === 1" active-text="打包 ZIP"
-                inactive-text="逐张下载" />
+              <el-radio-group v-model="downloadModeModel" :disabled="selectedPages.length === 1">
+                <el-radio-button :value="true">打包 ZIP</el-radio-button>
+                <el-radio-button :value="false">逐张下载</el-radio-button>
+              </el-radio-group>
+              <div v-if="selectedPages.length === 1" class="hint">只有 1 页，直接下载图片</div>
             </el-form-item>
 
             <p class="note">
-              PNG 无损、体积大，适合文字与截图；JPEG / WebP 体积小，适合照片类扫描件。透明背景仅在 PDF 未绘制底色时生效。
+              PNG 无损、体积大，适合文字与截图；JPG / WebP 体积小，适合照片类扫描件。透明背景仅在 PDF 未绘制底色时生效。
             </p>
           </el-form>
         </aside>
@@ -232,6 +243,9 @@ const results = shallowRef([])
 const converting = ref(false)
 const cancelled = ref(false)
 const stale = ref(false)
+// 多页结果默认只渲染前 MAX_PREVIEW 张缩略图，展开后显示全部
+const showAll = ref(false)
+const gridRef = ref(null)
 const progress = ref({ current: 0, total: 0, stage: '' })
 const currentRenderTask = shallowRef(null)
 const zipUrl = ref('')
@@ -278,6 +292,25 @@ const outputSizeText = computed(() => {
 
 const useTransparent = computed(() => transparent.value && format.value !== 'jpeg')
 
+/**
+ * 单选按钮在禁用态下展示「实际生效」的值：JPG 强制白底、单页直接下载图片。
+ * 只影响展示，用户原本的偏好仍保存在 transparent / zipOutput 里，
+ * 条件恢复（切回 PNG、页码变多）后自动回到原选择。
+ */
+const backgroundModel = computed({
+  get: () => (format.value === 'jpeg' ? false : transparent.value),
+  set: (val) => {
+    transparent.value = val
+  },
+})
+
+const downloadModeModel = computed({
+  get: () => (selectedPages.value.length === 1 ? false : zipOutput.value),
+  set: (val) => {
+    zipOutput.value = val
+  },
+})
+
 const percent = computed(() => {
   if (progress.value.stage === 'zip') return 100
   const { current, total } = progress.value
@@ -290,8 +323,25 @@ const progressText = computed(() => {
   return `正在渲染 ${progress.value.current}/${progress.value.total} 页`
 })
 
-const previewResults = computed(() => results.value.slice(0, MAX_PREVIEW))
-const previewUrls = computed(() => previewResults.value.map((r) => r.url))
+const previewResults = computed(() => (showAll.value ? results.value : results.value.slice(0, MAX_PREVIEW)))
+// 大图预览始终使用完整结果，展开前点击缩略图也能左右翻完全部页面
+const previewUrls = computed(() => results.value.map((r) => r.url))
+
+const moreTipText = computed(() => {
+  const total = results.value.length
+  return showAll.value
+    ? `共 ${total} 页，已全部显示`
+    : `共 ${total} 页，仅预览前 ${MAX_PREVIEW} 页`
+})
+
+function toggleShowAll() {
+  const collapsing = showAll.value
+  showAll.value = !showAll.value
+  // 收起后页面高度骤降，回到网格顶部避免视口停在空白处
+  if (collapsing) {
+    requestAnimationFrame(() => gridRef.value?.scrollIntoView({ block: 'start' }))
+  }
+}
 
 const totalSize = computed(() => results.value.reduce((sum, r) => sum + r.size, 0))
 
@@ -329,7 +379,15 @@ function explainError(err) {
 function canvasToBlob(canvas, type, q) {
   return new Promise((resolve, reject) => {
     canvas.toBlob(
-      (blob) => (blob ? resolve(blob) : reject(new Error('导出图片失败（toBlob 返回空）'))),
+      (blob) => {
+        if (!blob) return reject(new Error('导出图片失败（toBlob 返回空）'))
+        // 防御不支持的编码类型被静默回退为 PNG，产出挂错扩展名的假文件
+        // （例如部分浏览器请求 WebP 会拿到 PNG）
+        if (blob.type && type && blob.type !== type) {
+          return reject(new Error(`当前环境不支持 ${type} 编码（实际返回 ${blob.type}），请更换输出格式`))
+        }
+        resolve(blob)
+      },
       type,
       type === 'image/png' ? undefined : q,
     )
@@ -406,6 +464,8 @@ async function reset() {
   zipOutput.value = true
   converting.value = false
   stale.value = false
+  // 换文件/重置时回到默认折叠态；重新转换则沿用用户上次的展开选择
+  showAll.value = false
   progress.value = { current: 0, total: 0, stage: '' }
   cancelled.value = false
 }
@@ -701,8 +761,7 @@ async function packZip() {
 }
 
 // ---------- 下载 ----------
-function downloadOne(index) {
-  const item = results.value[index]
+function downloadOne(item) {
   if (!item) return
   downloadBlob(item.url, item.name)
 }
@@ -732,7 +791,7 @@ async function downloadAll() {
     if (!ok) return
   }
   for (let i = 0; i < results.value.length; i++) {
-    downloadOne(i)
+    downloadOne(results.value[i])
     await new Promise((resolve) => setTimeout(resolve, 200))
   }
 }
@@ -741,7 +800,7 @@ function handleDownload() {
   const n = results.value.length
   if (!n) return
   if (n === 1) {
-    downloadOne(0)
+    downloadOne(results.value[0])
     return
   }
   if (zipOutput.value) {
@@ -851,6 +910,14 @@ onBeforeUnmount(() => {
   margin: 0;
   font-size: 12px;
   color: var(--el-color-warning);
+}
+
+.more-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 .result-grid {
