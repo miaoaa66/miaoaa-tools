@@ -1,6 +1,6 @@
 # Miaoaa Tools
 
-把 `miaoaa-tools` 离线工具集合（Vue 3 + Vite + Element Plus）嵌入到 VSCode 中，约 **36 个**本地工具，**所有处理在本地完成，数据不上传**。
+把 `miaoaa-tools` 离线工具集合（Vue 3 + Vite + Element Plus）嵌入到 VSCode 中，约 **37 个**本地工具，**所有处理在本地完成，数据不上传**。
 
 ## 功能
 

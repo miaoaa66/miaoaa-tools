@@ -86,6 +86,10 @@ export const menuList = [
         key: '/convert/json-to-excel',
         label: 'JSON导出Excel',
       },
+      {
+        key: '/convert/pdf-to-image',
+        label: 'PDF转图片',
+      },
     ],
   },
   {

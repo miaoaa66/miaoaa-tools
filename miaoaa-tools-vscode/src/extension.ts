@@ -120,7 +120,7 @@ class MiaoaaToolsViewProvider implements vscode.WebviewViewProvider {
 
     const csp = [
       `default-src 'none'`,
-      `script-src ${webview.cspSource} 'nonce-${nonce}'`,
+      `script-src ${webview.cspSource} 'nonce-${nonce}' 'wasm-unsafe-eval'`,
       `style-src ${webview.cspSource} 'unsafe-inline'`,
       `img-src ${webview.cspSource} data: blob: https: http:`,
       `font-src ${webview.cspSource} data:`,
