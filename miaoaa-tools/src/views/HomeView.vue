@@ -19,11 +19,17 @@
           https://gitee.com/miaoaa66/miaoaa-tools
         </el-link>
       </p>
+      <p class="repo">
+        项目框架：
+        <el-link type="primary" href="https://gitee.com/miaoaa66/plugin-forge" target="_blank">
+          https://gitee.com/miaoaa66/plugin-forge
+        </el-link>
+      </p>
     </section>
 
     <!-- 其他开源项目 -->
     <h2 class="section-title">其他开源项目</h2>
-    <p class="section-sub">Gitee 上除 miaoaa-tools 外的自研项目（不含 fork），按 Star 数排序</p>
+    <p class="section-sub">Gitee 上除 miaoaa-tools 外的自研项目（不含 fork）</p>
     <div class="projects-grid">
       <el-card
         v-for="item in projects"
@@ -46,7 +52,6 @@
           <p class="card-desc">{{ item.desc }}</p>
         </el-tooltip>
         <div class="card-foot">
-          <span class="star">★ {{ item.stars }}</span>
           <span class="category">{{ item.category }}</span>
           <el-link type="primary" :href="item.url" target="_blank">查看</el-link>
         </div>
@@ -56,57 +61,14 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
-
 const tags = ['纯前端', '本地离线', '易搭建', '易部署', '功能全']
 
-const projects = ref([
+const projects = [
   {
     name: 'uniapp-login-template',
     desc: 'uni-app 登录模板 / 页面模板，开箱即用，可快速搭建登录页与常用页面。',
     url: 'https://gitee.com/miaoaa66/uniapp-login-template',
     lang: 'uni-app',
-    stars: 19,
-    category: '模板',
-  },
-  {
-    name: 'typora-theme',
-    desc: 'Typora 主题（Markdown 编辑器），美化写作界面。',
-    url: 'https://gitee.com/miaoaa66/typora-theme',
-    lang: 'CSS',
-    stars: 6,
-    category: '主题',
-  },
-  {
-    name: 'perler-beads-helper',
-    desc: '拼豆工具：输入豆板大小，上传图片即可获取像素点坐标图。',
-    url: 'https://gitee.com/miaoaa66/perler-beads-helper',
-    lang: '',
-    stars: 3,
-    category: '工具',
-  },
-  {
-    name: 'cool-web',
-    desc: '炫酷网站汇总，收录各类网页动效与创意灵感站点。',
-    url: 'https://gitee.com/miaoaa66/cool-web',
-    lang: '',
-    stars: 1,
-    category: '灵感收集',
-  },
-  {
-    name: 'periodic-table',
-    desc: '元素周期表，基于 HTML + Vue 2 实现。',
-    url: 'https://gitee.com/miaoaa66/periodic-table',
-    lang: '',
-    stars: 1,
-    category: '网页应用',
-  },
-  {
-    name: 'restaurant-vue-html-template',
-    desc: '餐厅网页模板，配置信息即可实现，基于 HTML + Vue 2。',
-    url: 'https://gitee.com/miaoaa66/restaurant-vue-html-template',
-    lang: '',
-    stars: 1,
     category: '模板',
   },
   {
@@ -114,15 +76,34 @@ const projects = ref([
     desc: 'Codex、Claude Code、DeepSeek Harness、Hermes、OpenCode、Gemini CLI 等 AI 编程工具的宠物。',
     url: 'https://gitee.com/miaoaa66/ai-pets',
     lang: '',
-    stars: 1,
-    category: '趣味项目',
+    category: '',
+  },
+  {
+    name: 'bookmarklet-toolbox',
+    desc: 'bookmarklet-toolbox 是一套免安装、即点即用的浏览器书签小工具集。',
+    url: 'https://gitee.com/miaoaa66/bookmarklet-toolbox',
+    lang: 'javascript',
+    category: '工具',
+  },
+  {
+    name: 'compress-pictures',
+    desc: '基于rust。压缩图片、压缩并转换图片。',
+    url: 'https://gitee.com/miaoaa66/compress-pictures',
+    lang: 'rust',
+    category: '工具',
+  },
+  {
+    name: 'perler-beads-helper',
+    desc: '拼豆工具：输入豆板大小，上传图片即可获取像素点坐标图。',
+    url: 'https://gitee.com/miaoaa66/perler-beads-helper',
+    lang: '',
+    category: '工具',
   },
   {
     name: 'avif-or-webp-to-png',
     desc: 'AVIF / WebP 图片一键转 PNG。',
     url: 'https://gitee.com/miaoaa66/avif-or-webp-to-png',
     lang: '',
-    stars: 1,
     category: '工具',
   },
   {
@@ -130,7 +111,6 @@ const projects = ref([
     desc: '从夯到拉排行：上传图片并拖拽到对应排行位置。',
     url: 'https://gitee.com/miaoaa66/ranking-from-ramming-to-pulling',
     lang: '',
-    stars: 1,
     category: '工具',
   },
   {
@@ -138,26 +118,30 @@ const projects = ref([
     desc: '材料长度与消耗计算：上传 Excel 或手动输入，设置误差等参数计算材料用量。',
     url: 'https://gitee.com/miaoaa66/material-length-and-consumption-calculation',
     lang: '',
-    stars: 1,
     category: '工具',
   },
   {
-    name: 'keyboard',
-    desc: '常用键盘汇总：电脑键盘、钢琴键盘等。',
-    url: 'https://gitee.com/miaoaa66/keyboard',
-    lang: 'HTML',
-    stars: 0,
-    category: '网页应用',
+    name: 'cool-web',
+    desc: '炫酷网站汇总，收录各类网页动效与创意灵感站点。',
+    url: 'https://gitee.com/miaoaa66/cool-web',
+    lang: '',
+    category: '灵感收集',
+  },
+  {
+    name: 'typora-theme',
+    desc: 'Typora 主题（Markdown 编辑器），美化写作界面。',
+    url: 'https://gitee.com/miaoaa66/typora-theme',
+    lang: 'CSS',
+    category: '主题',
   },
   {
     name: 'cnblogs-theme',
     desc: '博客园主题，博客主题美化。',
     url: 'https://gitee.com/miaoaa66/cnblogs-theme',
-    lang: '',
-    stars: 0,
+    lang: 'css',
     category: '主题',
   },
-])
+]
 </script>
 
 <style scoped>
@@ -205,8 +189,8 @@ const projects = ref([
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 16px;
 }
 
 :deep(.project-card) {
@@ -247,11 +231,6 @@ const projects = ref([
   align-items: center;
   gap: 12px;
   font-size: 13px;
-}
-
-.star {
-  color: #e6a23c;
-  font-weight: 600;
 }
 
 .category {
