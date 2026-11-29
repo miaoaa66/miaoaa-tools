@@ -15,6 +15,7 @@
 ### vscode安装插件 
 离线  
 ![vscode_install](./preview/vscode_install.png)
+![vscode_install2](./preview/vscode_install2.png)
 ### vscode使用插件   
 ![vscode](./preview/vscode.png)
 ### 浏览器安装插件 
@@ -22,6 +23,7 @@ chrome离线
 ![chrome_install](./preview/chrome_install.png)
 edge离线
 ![chrome_install2](./preview/chrome_install2.png)
+![chrome_install3](./preview/chrome_install3.png)
 ### 浏览器使用插件   
 ![chrome](./preview/chrome.png)
 ### utools安装插件 
