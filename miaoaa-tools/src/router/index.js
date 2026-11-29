@@ -116,6 +116,12 @@ const router = createRouter({
       meta: { title: 'JSON导出Excel' },
     },
     {
+      path: '/convert/pdf-to-image',
+      name: 'pdf-to-image',
+      component: () => import('../views/convert/PdfImageView/PdfImageView.vue'),
+      meta: { title: 'PDF转图片' },
+    },
+    {
       path: '/image/crop',
       name: 'image-crop',
       component: () => import('../views/image/ImageCropView/ImageCropView.vue'),

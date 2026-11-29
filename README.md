@@ -1,6 +1,6 @@
 # miaoaa-tools
 
-本地离线开发工具集合（约 36 个工具），提供四种形态：
+本地离线开发工具集合（约 37 个工具），提供四种形态：
 
 - **Web 应用**（`miaoaa-tools/`）：Vue 3 + Vite + Element Plus 纯前端工具集，浏览器直接使用
 - **浏览器插件**（`miaoaa-tools-browser/`）：Chrome / Edge 扩展，点击工具栏图标在新标签页打开工具集

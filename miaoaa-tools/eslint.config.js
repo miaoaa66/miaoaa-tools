@@ -20,6 +20,16 @@ export default defineConfig([
     },
   },
 
+  {
+    name: 'scripts/node-globals',
+    files: ['scripts/**/*.{js,mjs}'],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+      },
+    },
+  },
+
   js.configs.recommended,
   ...pluginVue.configs['flat/essential'],
 

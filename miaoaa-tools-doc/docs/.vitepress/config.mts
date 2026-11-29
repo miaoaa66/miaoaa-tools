@@ -29,6 +29,7 @@ const convertTools = [
   { text: '金额大小写互转', link: '/tools/convert/amount-case' },
   { text: '时间戳转换', link: '/tools/convert/timestamp' },
   { text: 'JSON 导出 Excel', link: '/tools/convert/json-to-excel' },
+  { text: 'PDF 转图片', link: '/tools/convert/pdf-to-image' },
 ]
 
 const formatTools = [
@@ -74,7 +75,7 @@ const externalProjects = [
 export default defineConfig({
   lang: 'zh-CN',
   title: 'Miaoaa Tools 文档',
-  description: '本地离线开发工具集合（36 个工具 × 4 种形态）的完整使用文档',
+  description: '本地离线开发工具集合（37 个工具 × 4 种形态）的完整使用文档',
   head: [['link', { rel: 'icon', href: '/logo.png' }]],
   cleanUrls: true,
   themeConfig: {
@@ -125,7 +126,16 @@ export default defineConfig({
       text: '最后更新于',
     },
     socialLinks: [
-      { icon: 'github', link: 'https://gitee.com/miaoaa66/miaoaa-tools' },
+      {
+        icon: 'github',
+        link: 'https://github.com/miaoaa66/miaoaa-tools',
+        ariaLabel: 'GitHub',
+      },
+      {
+        icon: 'gitee',
+        link: 'https://gitee.com/miaoaa66/miaoaa-tools',
+        ariaLabel: 'Gitee',
+      },
     ],
   },
 })

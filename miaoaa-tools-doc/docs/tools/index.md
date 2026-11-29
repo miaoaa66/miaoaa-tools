@@ -1,6 +1,6 @@
 # 工具索引
 
-Miaoaa Tools 共 **36 个工具**，按 7 大类组织。点击分类下的链接查看每个工具的详细说明与截图。
+Miaoaa Tools 共 **37 个工具**，按 7 大类组织。点击分类下的链接查看每个工具的详细说明与截图。
 
 ## 图片工具（8）
 
@@ -15,7 +15,7 @@ Miaoaa Tools 共 **36 个工具**，按 7 大类组织。点击分类下的链�
 | [图片旋转](/tools/image/rotate) | 快捷或任意角度旋转 |
 | [图片水平/垂直翻转](/tools/image/flip) | 水平 / 垂直镜像翻转 |
 
-## 转换工具（16）
+## 转换工具（17）
 
 | 工具 | 说明 |
 | --- | --- |
@@ -35,6 +35,7 @@ Miaoaa Tools 共 **36 个工具**，按 7 大类组织。点击分类下的链�
 | [金额大小写互转](/tools/convert/amount-case) | 数字金额与中文大写互转 |
 | [时间戳转换](/tools/convert/timestamp) | 时间戳与日期互转 |
 | [JSON 导出 Excel](/tools/convert/json-to-excel) | JSON 数组导出 xlsx |
+| [PDF 转图片](/tools/convert/pdf-to-image) | 逐页渲染导出 PNG / JPEG / WebP，支持 ZIP 打包 |
 
 ## 格式化工具（3）
 

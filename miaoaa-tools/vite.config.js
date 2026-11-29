@@ -21,4 +21,12 @@ export default defineConfig({
     host: true,
     port: 7011,
   },
+  optimizeDeps: {
+    // pdfjs 是单文件大 ESM，预打包只会拖慢冷启动并可能产生两份实例
+    exclude: ['pdfjs-dist'],
+  },
+  build: {
+    // pdfjs 主包约 500KB，属预期体量，避免无意义的 chunk 体积告警
+    chunkSizeWarningLimit: 1200,
+  },
 })

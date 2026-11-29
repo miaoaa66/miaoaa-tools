@@ -1,6 +1,6 @@
 # miaoaa-tools-browser
 
-Miaoaa Tools 的浏览器插件形态：点击工具栏图标，在新标签页打开完整离线工具集（图片 / 编码 / 格式化 / 代码 / 音视频等 36 个工具）。基于 Chromium 的 **Chrome / Edge** 可用。
+Miaoaa Tools 的浏览器插件形态：点击工具栏图标，在新标签页打开完整离线工具集（图片 / 编码 / 格式化 / 代码 / 音视频等 37 个工具）。基于 Chromium 的 **Chrome / Edge** 可用。
 
 ## 打包
 

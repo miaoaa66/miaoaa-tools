@@ -99,6 +99,17 @@ const tableData = ref([
     desc: '多帧 PNG 合成 GIF',
     url: 'https://www.npmjs.com/package/gifenc',
   },
+  // PDF 处理
+  {
+    name: 'pdfjs-dist',
+    desc: 'PDF 解析与逐页渲染（PDF 转图片）',
+    url: 'https://www.npmjs.com/package/pdfjs-dist',
+  },
+  {
+    name: 'fflate',
+    desc: '多页图片 ZIP 打包下载（PDF 转图片）',
+    url: 'https://www.npmjs.com/package/fflate',
+  },
   // 音视频处理
   {
     name: 'mediabunny',
