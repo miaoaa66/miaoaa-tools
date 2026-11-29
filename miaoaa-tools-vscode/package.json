@@ -2,16 +2,20 @@
   "name": "miaoaa-tools-vscode",
   "displayName": "Miaoaa Tools",
   "description": "Miaoaa Tools：集成图片/格式/代码/音视频等离线工具的 VSCode 插件，默认显示在底部面板，可拖到主侧边栏或辅助侧边栏。",
-  "version": "0.1.0",
+  "version": "1.2.0",
   "publisher": "miaoaa",
   "license": "MIT",
   "icon": "media/logo.png",
   "engines": {
     "vscode": "^1.85.0"
   },
-  "categories": ["Other"],
+  "categories": [
+    "Other"
+  ],
   "main": "./dist/extension.js",
-  "activationEvents": ["onView:miaoaa-tools.mainView"],
+  "activationEvents": [
+    "onView:miaoaa-tools.mainView"
+  ],
   "contributes": {
     "viewsContainers": {
       "panel": [
