@@ -41,8 +41,8 @@
 
 ## 浏览器兼容性
 
-- **视频转 GIF** 依赖 WebCodecs API，需在 Chromium 内核浏览器（Chrome / Edge / 新版本 Chromium 系）中使用。
-- Firefox / Safari 等未提供 WebCodecs 的环境可能无法抽帧，建议改用支持的浏览器。
+- **视频转 GIF / GIF 转视频**均依赖 WebCodecs API（抽帧与编码），需 Chrome 94+ / Firefox 130+ / Safari 16.4+。
+- Firefox 的编码器为软件实现，处理长视频会明显慢于 Chromium；更老的浏览器无 WebCodecs，无法使用这两个工具。
 
 ## 相关工具
 

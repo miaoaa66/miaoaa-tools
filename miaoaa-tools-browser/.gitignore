@@ -1,4 +1,7 @@
 node_modules/
 dist/
+dist-firefox/
+web-ext-artifacts/
 *.zip
+*.xpi
 miaoaa-tools-browser*

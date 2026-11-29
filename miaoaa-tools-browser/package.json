@@ -4,7 +4,10 @@
   "private": true,
   "description": "Miaoaa Tools 浏览器插件：点击图标在新标签页打开离线工具集",
   "scripts": {
-    "package": "node scripts/package.js"
+    "package": "node scripts/package.js",
+    "package:chrome": "node scripts/package.js --target=chrome",
+    "package:firefox": "node scripts/package.js --target=firefox",
+    "sign:firefox": "npx --yes web-ext@latest sign --source-dir dist-firefox --channel=unlisted"
   },
   "devDependencies": {
     "adm-zip": "^0.5.16"

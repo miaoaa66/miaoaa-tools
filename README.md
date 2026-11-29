@@ -3,7 +3,7 @@
 本地离线开发工具集合（约 37 个工具），提供四种形态：
 
 - **Web 应用**（`miaoaa-tools/`）：Vue 3 + Vite + Element Plus 纯前端工具集，浏览器直接使用
-- **浏览器插件**（`miaoaa-tools-browser/`）：Chrome / Edge 扩展，点击工具栏图标在新标签页打开工具集
+- **浏览器插件**（`miaoaa-tools-browser/`）：Chrome / Edge / Firefox 扩展，点击工具栏图标在新标签页打开工具集
 - **VSCode 插件**（`miaoaa-tools-vscode/`）：把同一个工具集嵌入 VSCode，可在底部面板 / 主侧边栏 / 辅助侧边栏使用
 - **uTools 插件**（`miaoaa-tools-utools/`）：在 uTools 搜索框输入关键词唤起，窗口内打开工具集
 
@@ -42,7 +42,7 @@ edge离线
 ```
 miaoaa-tools/
 ├── miaoaa-tools/         # Web 应用（Vue 3 + Vite + Element Plus）
-├── miaoaa-tools-browser/ # 浏览器插件（Chrome / Edge，MV3）
+├── miaoaa-tools-browser/ # 浏览器插件（Chrome / Edge / Firefox，MV3）
 ├── miaoaa-tools-vscode/  # VSCode 插件（扩展外壳 + Webview 内嵌）
 ├── miaoaa-tools-utools/  # uTools 插件（plugin.json + Web 嵌入）
 ├── miaoaa-tools-doc/     # 文档站点（VitePress，介绍全部工具与形态）
@@ -70,10 +70,19 @@ npm run build     # 构建生产版本
 ```bash
 cd miaoaa-tools-browser
 npm install
-npm run package   # 构建 webview 并打包成 .zip
+npm run package           # 同时产出 Chromium 与 Firefox 两份
+npm run package:chrome    # 只出 Chromium
+npm run package:firefox   # 只出 Firefox
 ```
 
-产物为 `miaoaa-tools-browser/dist/`（可加载目录）与 `miaoaa-tools-browser/miaoaa-tools-browser-<version>.zip`（分发包）。安装方式：`chrome://extensions` 打开「开发者模式」→「加载已解压的扩展程序」→ 选择 `dist/`。
+产物：
+
+- `miaoaa-tools-browser/dist/` + `miaoaa-tools-browser-<version>.zip` —— Chrome / Edge
+- `miaoaa-tools-browser/dist-firefox/` + `miaoaa-tools-browser-<version>.xpi` —— Firefox
+
+Chromium 安装：`chrome://extensions` 打开「开发者模式」→「加载已解压的扩展程序」→ 选择 `dist/`。
+
+Firefox 安装：`about:debugging#/runtime/this-firefox` →「临时载入附加组件…」→ 选择 `dist-firefox/manifest.json`（重启失效）。正式版 Firefox 强制签名，长期使用需把 xpi 提交 addons.mozilla.org 或 `npx web-ext sign` 签名后安装。
 
 ### VSCode 插件
 
@@ -109,7 +118,7 @@ npm run docs:build     # 构建静态站点（产物 docs/.vitepress/dist/）
 ## 技术栈
 
 - **Web 应用**：Vue 3.5 / Vite 8 / Pinia / Element Plus / Vue Router
-- **浏览器插件**：Chromium MV3（manifest v3 + service worker）
+- **浏览器插件**：WebExtensions MV3（Chromium 用 service worker，Firefox 用事件页）
 - **VSCode 插件**：TypeScript + esbuild（扩展端）/ @vscode/vsce（打包）
 - **uTools 插件**：plugin.json（uTools 清单）+ uTools 开发者工具（v5.0.0+ 打包为加密签名的 `.upxs`；官方未提供命令行打包工具）
 

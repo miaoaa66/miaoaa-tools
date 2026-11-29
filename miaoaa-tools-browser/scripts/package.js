@@ -1,8 +1,8 @@
-// 构建并打包 miaoaa-tools 的浏览器插件：
-// 1. 在 Web 应用目录执行 npm run build
-// 2. 把 dist 产物拷贝到本扩展的 dist/ 目录
-// 3. 注入 manifest.json / background.js / icons/
-// 4. 用 adm-zip 打成 zip 分发包
+// 构建并打包浏览器插件，支持 Chromium 与 Firefox 两个目标：
+// 1. 在 Web 应用目录执行 npm run build（多目标时只构建一次）
+// 2. 把 dist 产物拷贝到目标目录（dist/ 或 dist-firefox/）
+// 3. 注入该目标的 manifest / background.js / icons/，并统一版本号为 Web 应用的版本
+// 4. 打成 zip（Chromium）或 xpi（Firefox）分发包
 const fs = require('fs')
 const path = require('path')
 const { execSync } = require('child_process')
@@ -10,9 +10,23 @@ const AdmZip = require('adm-zip')
 
 const SOURCE = path.resolve(__dirname, '..', '..', 'miaoaa-tools') // Web 应用
 const ROOT = path.resolve(__dirname, '..') // 本扩展目录
-const DIST = path.join(ROOT, 'dist')
-const PKG = require(path.join(ROOT, 'package.json'))
-const ZIP_PATH = path.join(ROOT, `miaoaa-tools-browser-${PKG.version}.zip`)
+const NAME = require(path.join(ROOT, 'package.json')).name
+// 版本号以 Web 应用为唯一来源，避免各形态之间漂移
+const VERSION = require(path.join(SOURCE, 'package.json')).version
+
+// Chromium 只认 service worker，Firefox 只认事件页脚本，因此两个目标各有一份 manifest
+const TARGETS = {
+  chrome: {
+    manifest: 'manifest.json',
+    out: 'dist',
+    archive: `${NAME}-${VERSION}.zip`,
+  },
+  firefox: {
+    manifest: 'manifest.firefox.json',
+    out: 'dist-firefox',
+    archive: `${NAME}-${VERSION}.xpi`,
+  },
+}
 
 function sleepSync(ms) {
   const sab = new SharedArrayBuffer(4)
@@ -45,32 +59,70 @@ function copyDir(src, dest) {
   }
 }
 
-function main() {
-  const shouldBuild = !process.argv.includes('--no-build')
+function parseArgs(argv) {
+  const opts = { build: true, targets: Object.keys(TARGETS) }
+  for (const arg of argv) {
+    if (arg === '--no-build') {
+      opts.build = false
+    } else if (arg.startsWith('--target=')) {
+      const value = arg.slice('--target='.length)
+      const list = value === 'all' ? Object.keys(TARGETS) : value.split(',').map((s) => s.trim())
+      for (const t of list) {
+        if (!TARGETS[t]) {
+          throw new Error(`未知目标 "${t}"，可选值：${Object.keys(TARGETS).join(' / ')} / all`)
+        }
+      }
+      opts.targets = list
+    } else {
+      throw new Error(`未知参数 "${arg}"，可用参数：--target=chrome|firefox|all、--no-build`)
+    }
+  }
+  return opts
+}
 
-  if (shouldBuild) {
+function packageTarget(key) {
+  const target = TARGETS[key]
+  const outDir = path.join(ROOT, target.out)
+
+  console.log(`[package] ${key}: 拷贝 dist -> ${target.out} ...`)
+  removeDir(outDir)
+  copyDir(path.join(SOURCE, 'dist'), outDir)
+
+  // manifest 里的 version 只作占位，实际以 Web 应用版本为准
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, target.manifest), 'utf8'))
+  const declared = manifest.version
+  manifest.version = VERSION
+  fs.writeFileSync(path.join(outDir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`)
+  if (declared !== VERSION) {
+    console.log(`[package] ${key}: manifest 版本 ${declared} -> ${VERSION}（已按 Web 应用版本改写）`)
+  }
+
+  console.log(`[package] ${key}: 注入 background.js / icons ...`)
+  fs.copyFileSync(path.join(ROOT, 'background.js'), path.join(outDir, 'background.js'))
+  copyDir(path.join(ROOT, 'icons'), path.join(outDir, 'icons'))
+
+  console.log(`[package] ${key}: 打包 ${target.archive} ...`)
+  const archivePath = path.join(ROOT, target.archive)
+  if (fs.existsSync(archivePath)) fs.rmSync(archivePath)
+  const zip = new AdmZip()
+  zip.addLocalFolder(outDir, '')
+  zip.writeZip(archivePath)
+
+  console.log(`[package] ${key}: 完成 -> ${target.out}/ + ${target.archive}`)
+}
+
+function main() {
+  const opts = parseArgs(process.argv.slice(2))
+
+  if (opts.build) {
     console.log('[package] 构建 miaoaa-tools ...')
     removeDir(path.join(SOURCE, 'dist'))
     execSync('npm run build', { cwd: SOURCE, stdio: 'inherit' })
   }
 
-  console.log('[package] 拷贝 dist -> dist ...')
-  removeDir(DIST)
-  copyDir(path.join(SOURCE, 'dist'), DIST)
-
-  console.log('[package] 注入 manifest.json / background.js ...')
-  fs.copyFileSync(path.join(ROOT, 'manifest.json'), path.join(DIST, 'manifest.json'))
-  fs.copyFileSync(path.join(ROOT, 'background.js'), path.join(DIST, 'background.js'))
-
-  console.log('[package] 注入 icons ...')
-  copyDir(path.join(ROOT, 'icons'), path.join(DIST, 'icons'))
-
-  console.log('[package] 打包 zip ...')
-  const zip = new AdmZip()
-  zip.addLocalFolder(DIST, '')
-  zip.writeZip(ZIP_PATH)
-
-  console.log('[package] 完成:', ZIP_PATH)
+  for (const key of opts.targets) {
+    packageTarget(key)
+  }
 }
 
 main()

@@ -7,7 +7,7 @@
 | 形态 | 目录 | 运行环境 | 打包产物 | 安装方式 |
 | --- | --- | --- | --- | --- |
 | Web 应用 | `miaoaa-tools/` | 浏览器 | `dist/`（静态文件） | 直接访问 / 部署到静态托管 |
-| 浏览器插件 | `miaoaa-tools-browser/` | Chrome / Edge（MV3） | `dist/` + `.zip` | `chrome://extensions` 加载已解压 |
+| 浏览器插件 | `miaoaa-tools-browser/` | Chrome / Edge / Firefox（MV3） | `dist/` + `.zip`（Chromium）、`dist-firefox/` + `.xpi`（Firefox） | `chrome://extensions` 加载已解压；Firefox 用 `about:debugging` 临时载入或签名后安装 |
 | VSCode 插件 | `miaoaa-tools-vscode/` | VSCode ≥ 1.85 | `.vsix` | 扩展面板「从 VSIX 安装」 |
 | uTools 插件 | `miaoaa-tools-utools/` | uTools ≥ 5.0 | `dist/` → `.upxs` | 开发者工具打包后安装 |
 
@@ -16,7 +16,7 @@
 | 形态 | 技术栈 |
 | --- | --- |
 | Web 应用 | Vue 3.5 / Vite 8 / Pinia / Element Plus / Vue Router |
-| 浏览器插件 | Chromium MV3（manifest v3 + service worker） |
+| 浏览器插件 | WebExtensions MV3（Chromium 用 service worker，Firefox 用事件页） |
 | VSCode 插件 | TypeScript + esbuild（扩展端）/ @vscode/vsce（打包） |
 | uTools 插件 | plugin.json（uTools 清单）+ uTools 开发者工具 |
 
@@ -41,7 +41,7 @@
 ```
 miaoaa-tools/
 ├── miaoaa-tools/          # Web 应用（Vue 3 + Vite + Element Plus）
-├── miaoaa-tools-browser/  # 浏览器插件（Chrome / Edge，MV3）
+├── miaoaa-tools-browser/  # 浏览器插件（Chrome / Edge / Firefox，MV3）
 ├── miaoaa-tools-vscode/   # VSCode 插件（扩展外壳 + Webview 内嵌）
 ├── miaoaa-tools-utools/   # uTools 插件（plugin.json + Web 嵌入）
 ├── LICENSE
