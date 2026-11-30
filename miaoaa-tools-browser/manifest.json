@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Miaoaa Tools",
   "version": "1.2.0",
-  "description": "轻量本地离线开发工具集，37+ 工具涵盖图片/音视频处理、文本编码、代码格式化、数据处理等，数据不上传保护隐私。开源仓库：https://github.com/miaoaa66/miaoaa-tools or https://gitee.com/miaoaa66/miaoaa-tools 框架仓库：https://github.com/miaoaa66/plugin-forge or https://gitee.com/miaoaa66/plugin-forge",
+  "description": "轻量本地离线开发工具集，37+ 工具涵盖图片/音视频处理、文本编码、代码格式化、数据处理，数据不上传，保护隐私。开源仓库：github.com/miaoaa66/miaoaa-tools",
   "homepage_url": "https://github.com/miaoaa66/miaoaa-tools",
   "icons": {
     "16": "icons/16.png",
