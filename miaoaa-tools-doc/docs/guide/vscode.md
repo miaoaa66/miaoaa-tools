@@ -1,6 +1,6 @@
 # VSCode 插件
 
-`miaoaa-tools-vscode/` 把 Miaoaa Tools 离线工具集合嵌入 VSCode，约 **37 个**本地工具，**所有处理在本地完成，数据不上传**。
+`miaoaa-tools-vscode/` 把 Miaoaa Tools 离线工具集合嵌入 VSCode，约 **36 个**本地工具，**所有处理在本地完成，数据不上传**。
 
 ## 使用方式
 
@@ -47,7 +47,6 @@ npm run build      # 仅重新打包扩展端 TS
 
 本扩展相对 Web 版移除了以下功能（因 Webview 沙箱限制）：
 
-- **语音转文字**：`webkitSpeechRecognition` 在 Electron Webview 中未提供
 - **全屏按钮**：各视图右上角的全屏按钮
 
 保留但建议实测（仅标 ⚠️ 待实测，未移除）：

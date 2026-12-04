@@ -81,7 +81,6 @@ npx web-ext run  --source-dir dist-firefox   # 起临时 Firefox 配置调试
 
 - 扩展页 CSP 为 `script-src 'self' 'wasm-unsafe-eval'`，两个浏览器都接受（pdf.js 的 wasm 依赖它）。
 - 路由用 hash 模式、构建产物用相对路径，Firefox 的 `moz-extension://<随机 UUID>/` 源下同样可加载。
-- 语音转文字依赖 `webkitSpeechRecognition`，Firefox 不支持，页面内已有降级提示。
 - 音视频工具依赖 WebCodecs（Firefox 130+ 提供）。
 - `strict_min_version` 定为 140（ESR）：`data_collection_permissions` 数据收集声明自 Firefox 140 起才被识别，比 WebCodecs 的 130 更高，取两者较大值。
 

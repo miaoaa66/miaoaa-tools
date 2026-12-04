@@ -1,6 +1,6 @@
 # Miaoaa Tools
 
-把 `miaoaa-tools` 离线工具集合（Vue 3 + Vite + Element Plus）嵌入到 VSCode 中，约 **37 个**本地工具，**所有处理在本地完成，数据不上传**。
+把 `miaoaa-tools` 离线工具集合（Vue 3 + Vite + Element Plus）嵌入到 VSCode 中，约 **36 个**本地工具，**所有处理在本地完成，数据不上传**。
 
 ## 功能
 
@@ -58,7 +58,6 @@ npm run build      # 仅重新打包扩展端 TS
 
 本扩展版相对原项目 `miaoaa-tools` 移除了以下功能（因 VSCode Webview 沙箱限制，不可用）：
 
-- **语音转文字**：`webkitSpeechRecognition` 在 Electron Webview 中未提供
 - **全屏按钮**：各视图右上角的全屏按钮
 
 保留但建议实测（仅标 ⚠️ 待实测，未移除）：

@@ -1,6 +1,6 @@
 # 工具索引
 
-Miaoaa Tools 共 **37 个工具**，按 7 大类组织。点击分类下的链接查看每个工具的详细说明与截图。
+Miaoaa Tools 共 **36 个工具**，按 7 大类组织。点击分类下的链接查看每个工具的详细说明与截图。
 
 ## 图片工具（8）
 
@@ -65,11 +65,10 @@ Miaoaa Tools 共 **37 个工具**，按 7 大类组织。点击分类下的链�
 | [视频时长裁剪](/tools/video/trim) | 选取区间裁剪视频（无重编码） |
 | [视频&GIF互转](/tools/video/gif-convert) | 视频转 GIF、GIF 转视频（MP4/WebM） |
 
-## 音频工具（4）
+## 音频工具（3）
 
 | 工具 | 说明 |
 | --- | --- |
 | [音频时长裁剪](/tools/audio/crop) | 选取区间裁剪音频 |
 | [文本转语音](/tools/audio/word-to-audio) | 文本朗读为语音 |
 | [文本转语音（跟读变色）](/tools/audio/word-to-audio-v2) | 朗读时已读文本变色 |
-| [语音转文字](/tools/audio/audio-to-word) | 麦克风录音识别为文字 |

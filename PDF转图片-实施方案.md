@@ -179,7 +179,7 @@ URL.revokeObjectURL(thumbUrl.value); URL.revokeObjectURL(zipUrl.value)
 | `miaoaa-tools/src/router/index.js` | `json-to-excel` 路由之后、`/image/crop` 之前插入 `path/name/component/meta` 四项 |
 
 
-> **位置约束（重要）**：`miaoaa-tools-vscode/scripts/sync-webview.js:51-73` 用精确字符串删除 `audio-to-word` 的菜单项与路由（匹配块以 `],` 结尾）。新增项只能插在 convert 分组内，**不得**追加到音频分组尾或 routes 数组末尾。改完实跑一次 `npm run package`（含 `npm run sync`）确认日志出现「已过滤不可用功能」。
+> **说明（已过时，2026-12-02 更新）**：早期 `sync-webview.js` 曾用精确字符串删除 `audio-to-word` 的菜单项与路由；语音转文字已从源项目整体下线，该过滤逻辑已移除，`sync-webview.js` 现在只过滤全屏按钮。原「新增项只能插在 convert 分组内」的约束随之失效，但仍建议改完跑一次 `npm run package` 核对产物。
 
 ### 阶段 C — 壳的 CSP（推荐执行，各 1 行）
 
@@ -230,7 +230,7 @@ VSCode 与 MV3 扩展的 CSP 默认不含 `'wasm-unsafe-eval'`：扫描件的 JP
 | 300DPI × 100 页 | 内存爆 / 页面崩溃 | 单页 40M px 上限 + 总像素预算确认 + 逐页释放 + 只预览 12 张 |
 | VSCode 下载桥 base64 | 大 ZIP 内存翻 1.33 倍 | ZIP 超 200MB 时提示"建议减少页数或降低 DPI" |
 | 透明背景 | 多数 PDF 自带白底，导出仍不透明 | 文档注明"仅当页面未绘制底色时生效"，不承诺 |
-| `sync-webview.js` 精确匹配 | VSCode 版多出「语音转文字」 | 新增项只放 convert 分组，打包后核对 |
+| `sync-webview.js` 精确匹配 | VSCode 版多出「语音转文字」 | 该项已整体下线，过滤逻辑已删除 |
 | 安装包 1.3MB → 约 5MB | 首次安装变慢 | 已裁掉 quickjs；如仍嫌大可去掉 `standard_fonts`（−804KB） |
 
 

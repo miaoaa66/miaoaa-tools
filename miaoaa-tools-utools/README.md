@@ -1,6 +1,6 @@
 # miaoaa-tools-utools
 
-Miaoaa Tools 的 uTools 插件形态：在 uTools 搜索框输入关键词，回车后以独立窗口打开完整的本地离线开发工具集（图片/编码/格式化/代码/音视频等 37 个工具）。
+Miaoaa Tools 的 uTools 插件形态：在 uTools 搜索框输入关键词，回车后以独立窗口打开完整的本地离线开发工具集（图片/编码/格式化/代码/音视频等 36 个工具）。
 
 > **重要**：uTools **v5.0.0 起**将安装包格式升级为 **`.upxs`**（加密 + 开发者信息签名），任何普通 zip 工具生成的 `.upx` 在 v5.0.0 及之后版本均不会被识别为插件安装包。`.upxs` 只能由「uTools 开发者工具」图形界面打包生成，官方未提供命令行打包工具。
 
@@ -61,4 +61,4 @@ npm run package # 构建 miaoaa-tools Web → 组装 dist/（不再产出 .upx�
 
 ## 受限能力
 
-与 Web 版一致：语音转文字依赖系统 `SpeechRecognition`（需联网，国内或不可用），文本转语音用系统 TTS。`preload.js` 已对剪贴板做兜底（`navigator.clipboard` 失败时退回 `utools.copyText`）。
+与 Web 版功能一致，仅剪贴板实现方式不同：`preload.js` 不再改写 `navigator.clipboard` 原型，改为暴露 `window.__MIAOAA_HOST__`（`copyText` / `copyImage`），业务层 `src/utils/clipboard.js` 优先用浏览器原生 API，失败再退回宿主桥接。文本转语音使用系统 TTS。

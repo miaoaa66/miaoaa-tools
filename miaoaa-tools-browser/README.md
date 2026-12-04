@@ -1,6 +1,6 @@
 # miaoaa-tools-browser
 
-Miaoaa Tools 的浏览器插件形态：点击工具栏图标，在新标签页打开完整离线工具集（图片 / 编码 / 格式化 / 代码 / 音视频等 37 个工具）。**Chrome / Edge / Firefox** 可用。
+Miaoaa Tools 的浏览器插件形态：点击工具栏图标，在新标签页打开完整离线工具集（图片 / 编码 / 格式化 / 代码 / 音视频等 36 个工具）。**Chrome / Edge / Firefox** 可用。
 
 ## 打包
 
@@ -83,5 +83,5 @@ npx web-ext run  --source-dir dist-firefox          # 起一个临时 Firefox �
 
 - 扩展页 CSP 为 `script-src 'self' 'wasm-unsafe-eval'`，两端都合法（pdf.js 的 wasm 依赖它）。
 - 路由为 hash 模式且构建用相对路径，`moz-extension://<随机 UUID>/` 下可正常加载。
-- 语音转文字依赖 `webkitSpeechRecognition`，Firefox 不支持，页面内已有降级提示；音视频工具依赖 WebCodecs（Firefox 130+ 提供）。
+- 音视频工具依赖 WebCodecs（Firefox 130+ 提供）。
 - `strict_min_version` 定为 140（ESR）：WebCodecs 130 就够用，但 `data_collection_permissions` 这条数据收集声明自 Firefox 140 起才被识别，取两者较高值。
