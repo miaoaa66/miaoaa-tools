@@ -189,6 +189,11 @@ const BIG_ZIP_BYTES = 200 * 1024 * 1024
  * pdf.js 的 worker 与字体/CMap/wasm 资源都由 public/pdfjs/ 提供。
  * base 为 './' 时构建产物使用相对路径，四个宿主协议（http / chrome-extension /
  * file / vscode-cdn）下 document.baseURI 都能解析到 index.html 所在目录。
+ *
+ * 关于「两份 PDF 产物」：assets/pdf.min-*.js（约 460KB）是主线程 API 模块，
+ * public/pdfjs/pdf.worker.min.js（约 1.25MB）是解析 worker，pdf.js 的架构要求两者
+ * 同时存在——解析与渲染在 worker 中执行，主线程只保留 API 与 canvas 绘制，二者代码
+ * 互不重复。两者均为按需加载：只有进入本页面才会请求，不计入首屏体积。
  */
 let assetBase = ''
 function pdfjsBase() {
