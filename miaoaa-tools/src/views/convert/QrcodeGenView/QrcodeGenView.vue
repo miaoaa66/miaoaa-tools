@@ -108,6 +108,7 @@
 import { ref, watch, computed, nextTick } from 'vue'
 import { ElMessage } from 'element-plus'
 import QRCode from 'qrcode'
+import { copyImageDataUrl } from '@/utils/clipboard'
 
 const text = ref('')
 const errorLevel = ref('M')
@@ -172,9 +173,7 @@ function reset() {
 async function copyImage() {
   if (!dataUrl.value) return
   try {
-    const res = await fetch(dataUrl.value)
-    const blob = await res.blob()
-    await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
+    await copyImageDataUrl(dataUrl.value)
     ElMessage.success('已复制图片到剪贴板')
   } catch {
     ElMessage.error('复制失败，请改用下载按钮')

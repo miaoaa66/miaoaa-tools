@@ -75,6 +75,7 @@
 <script setup>
 import { ref, reactive, onMounted, onUnmounted } from 'vue'
 import { ElMessage } from 'element-plus'
+import { copyText as writeClipboard } from '@/utils/clipboard'
 
 const tsInput = ref('')
 const tsResult = ref('')
@@ -154,7 +155,7 @@ function dateToTs() {
 
 async function copyText(text) {
   try {
-    await navigator.clipboard.writeText(text)
+    await writeClipboard(text)
     ElMessage.success('已复制到剪贴板')
   } catch {
     ElMessage.error('复制失败，请手动选择复制')

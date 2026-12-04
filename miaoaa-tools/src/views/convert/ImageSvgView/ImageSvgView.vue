@@ -172,6 +172,7 @@
 import { ref, computed, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import { UploadFilled } from '@element-plus/icons-vue'
+import { copyText } from '@/utils/clipboard'
 
 // ============ 公共工具 ============
 function formatSize(bytes) {
@@ -340,7 +341,7 @@ async function copyImgSvg() {
   if (!imgSvgResult.value) return
   copyingSvg.value = true
   try {
-    await navigator.clipboard.writeText(imgSvgResult.value)
+    await copyText(imgSvgResult.value)
     ElMessage.success('已复制到剪贴板')
   } catch {
     ElMessage.error('复制失败，请手动选择文本复制')

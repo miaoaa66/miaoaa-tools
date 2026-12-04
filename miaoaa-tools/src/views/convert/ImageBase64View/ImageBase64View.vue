@@ -74,6 +74,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { ElMessage } from 'element-plus'
+import { copyText } from '@/utils/clipboard'
 
 // ============ 图片 -> Base64 ============
 const fileName = ref('')
@@ -151,7 +152,7 @@ async function copyBase64() {
   if (!base64Output.value) return
   copying.value = true
   try {
-    await navigator.clipboard.writeText(base64Output.value)
+    await copyText(base64Output.value)
     ElMessage.success('已复制到剪贴板')
   } catch {
     ElMessage.error('复制失败，请手动选择文本复制')

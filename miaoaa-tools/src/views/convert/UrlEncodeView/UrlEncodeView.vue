@@ -107,6 +107,7 @@
 <script setup>
 import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
+import { copyText } from '@/utils/clipboard'
 
 const mode = ref('encodeURI')
 
@@ -142,7 +143,7 @@ async function copyEncode() {
   if (!encodeOutput.value) return
   copyingEncode.value = true
   try {
-    await navigator.clipboard.writeText(encodeOutput.value)
+    await copyText(encodeOutput.value)
     ElMessage.success('已复制到剪贴板')
   } catch {
     ElMessage.error('复制失败，请手动选择文本复制')
@@ -167,7 +168,7 @@ function doDecode() {
   try {
     decodeOutput.value =
       mode.value === 'encodeURI' ? decodeURI(text) : decodeURIComponent(text)
-  } catch (err) {
+  } catch {
     decodeOutput.value = ''
     decodeError.value = '解码失败：字符串可能不是合法的 URL 编码'
   }
@@ -183,7 +184,7 @@ async function copyDecode() {
   if (!decodeOutput.value) return
   copyingDecode.value = true
   try {
-    await navigator.clipboard.writeText(decodeOutput.value)
+    await copyText(decodeOutput.value)
     ElMessage.success('已复制到剪贴板')
   } catch {
     ElMessage.error('复制失败，请手动选择文本复制')

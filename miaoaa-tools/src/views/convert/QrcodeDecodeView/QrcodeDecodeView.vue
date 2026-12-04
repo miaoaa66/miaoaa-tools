@@ -87,6 +87,7 @@ import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { UploadFilled } from '@element-plus/icons-vue'
 import jsQR from 'jsqr'
+import { copyText } from '@/utils/clipboard'
 
 const imageUrl = ref('')
 const fileName = ref('')
@@ -174,7 +175,7 @@ async function copyResult() {
   if (result.value === null) return
   copying.value = true
   try {
-    await navigator.clipboard.writeText(result.value)
+    await copyText(result.value)
     ElMessage.success('已复制到剪贴板')
   } catch {
     ElMessage.error('复制失败，请手动选择文本复制')

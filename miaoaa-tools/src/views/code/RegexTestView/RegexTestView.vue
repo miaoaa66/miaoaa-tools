@@ -155,6 +155,7 @@
 <script setup>
 import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
+import { copyText } from '@/utils/clipboard'
 
 const pattern = ref('')
 const flags = ref('g')
@@ -310,7 +311,7 @@ function reset() {
 async function copyReplaceResult() {
   if (!replaceResult.value) return
   try {
-    await navigator.clipboard.writeText(replaceResult.value)
+    await copyText(replaceResult.value)
     ElMessage.success('已复制到剪贴板')
   } catch {
     ElMessage.error('复制失败，请手动选择文本复制')

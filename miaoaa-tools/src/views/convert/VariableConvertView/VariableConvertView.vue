@@ -51,6 +51,7 @@
 <script setup>
 import { ref, reactive, watch } from 'vue'
 import { ElMessage } from 'element-plus'
+import { copyText } from '@/utils/clipboard'
 
 const formatList = [
   { key: 'camel',      label: '小驼峰 (camelCase)' },
@@ -116,7 +117,7 @@ async function copyResult(key) {
   if (!text) return
   copyingKey.value = key
   try {
-    await navigator.clipboard.writeText(text)
+    await copyText(text)
     ElMessage.success('已复制到剪贴板')
   } catch {
     ElMessage.error('复制失败，请手动选择文本复制')

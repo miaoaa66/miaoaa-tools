@@ -64,6 +64,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { ElMessage } from 'element-plus'
+import { copyText } from '@/utils/clipboard'
 
 const indentMode = ref('2')
 const indent = computed(() =>
@@ -123,7 +124,7 @@ async function copy() {
   if (!output.value) return
   copying.value = true
   try {
-    await navigator.clipboard.writeText(output.value)
+    await copyText(output.value)
     ElMessage.success('已复制到剪贴板')
   } catch {
     ElMessage.error('复制失败，请手动选择文本复制')

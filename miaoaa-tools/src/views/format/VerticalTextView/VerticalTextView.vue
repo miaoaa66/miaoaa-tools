@@ -50,6 +50,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { ElMessage } from 'element-plus'
+import { copyText } from '@/utils/clipboard'
 
 const inputText = ref('')
 const charsPerColumn = ref(7)
@@ -76,7 +77,7 @@ function reset() {
 async function copyColumns() {
   if (!columns.value.length) return
   try {
-    await navigator.clipboard.writeText(columns.value.join('\n'))
+    await copyText(columns.value.join('\n'))
     ElMessage.success('已复制竖排文本')
   } catch {
     ElMessage.error('复制失败，请手动选择文本复制')

@@ -53,6 +53,7 @@
 <script setup>
 import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
+import { copyText } from '@/utils/clipboard'
 
 const inputText = ref('')
 const outputText = ref('')
@@ -83,7 +84,7 @@ async function copyResult() {
   if (!outputText.value) return
   copying.value = true
   try {
-    await navigator.clipboard.writeText(outputText.value)
+    await copyText(outputText.value)
     ElMessage.success('已复制到剪贴板')
   } catch {
     ElMessage.error('复制失败，请手动选择文本复制')
