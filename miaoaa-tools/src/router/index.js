@@ -235,12 +235,6 @@ const router = createRouter({
       component: () => import('../views/audio/WordToAudioV2View/WordToAudioV2View.vue'),
       meta: { title: '文本转语音（跟读变色）' },
     },
-    {
-      path: '/audio/audio-to-word',
-      name: 'audio-to-word',
-      component: () => import('../views/audio/AudioToWordView/AudioToWordView.vue'),
-      meta: { title: '语音转文字' },
-    },
   ],
 })
 

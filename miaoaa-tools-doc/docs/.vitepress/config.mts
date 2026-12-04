@@ -54,7 +54,6 @@ const audioTools = [
   { text: '音频时长裁剪', link: '/tools/audio/crop' },
   { text: '文本转语音', link: '/tools/audio/word-to-audio' },
   { text: '文本转语音（跟读变色）', link: '/tools/audio/word-to-audio-v2' },
-  { text: '语音转文字', link: '/tools/audio/audio-to-word' },
 ]
 
 const externalProjects = [
@@ -75,7 +74,7 @@ const externalProjects = [
 export default defineConfig({
   lang: 'zh-CN',
   title: 'Miaoaa Tools 文档',
-  description: '本地离线开发工具集合（37 个工具 × 4 种形态）的完整使用文档',
+  description: '本地离线开发工具集合（36 个工具 × 4 种形态）的完整使用文档',
   head: [['link', { rel: 'icon', href: '/logo.png' }]],
   cleanUrls: true,
   themeConfig: {

@@ -30,4 +30,3 @@
 ## 相关工具
 
 - [文本转语音](/tools/audio/word-to-audio)
-- [语音转文字](/tools/audio/audio-to-word)

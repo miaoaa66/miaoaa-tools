@@ -40,38 +40,10 @@ function copyDir(src, dest) {
 
 // ==================== 功能过滤 ====================
 // VSCode Webview 沙箱内不可用、需要从扩展版中移除的功能：
-//   - 语音转文字（webkitSpeechRecognition 不可用）
 //   - 全屏按钮（requestFullscreen 不可用）
+// 说明：语音转文字已从源项目整体下线，不再是扩展版独有差异。
 // 保留（仅 ⚠️ 待实测）：音频时长裁剪、文本转语音 ×2
 const FILTERS = [
-  {
-    file: path.join(SOURCE, 'src', 'menu.js'),
-    replaces: [
-      {
-        search: `      {
-        key: '/audio/audio-to-word',
-        label: '语音转文字',
-      },
-    ],`,
-        replace: `    ],`,
-      },
-    ],
-  },
-  {
-    file: path.join(SOURCE, 'src', 'router', 'index.js'),
-    replaces: [
-      {
-        search: `    {
-      path: '/audio/audio-to-word',
-      name: 'audio-to-word',
-      component: () => import('../views/audio/AudioToWordView/AudioToWordView.vue'),
-      meta: { title: '语音转文字' },
-    },
-  ],`,
-        replace: `  ],`,
-      },
-    ],
-  },
   {
     file: path.join(SOURCE, 'src', 'App.vue'),
     replaces: [
@@ -157,7 +129,7 @@ function main() {
     if (shouldBuild) {
       backup = applyFilters()
       if (backup.length) {
-        console.log('[sync-webview] 已过滤不可用功能（语音转文字 / 全屏按钮）')
+        console.log('[sync-webview] 已过滤不可用功能（全屏按钮）')
       }
       console.log('[sync-webview] 构建 miaoaa-tools ...')
       removeDir(path.join(SOURCE, 'dist'))
