@@ -45,5 +45,6 @@
 
 ## 相关工具
 
+- [图片转 PDF](/tools/convert/image-to-pdf)
 - [GIF 拆分 PNG](/tools/convert/gif-split)
 - [图片压缩](/tools/image/compress)

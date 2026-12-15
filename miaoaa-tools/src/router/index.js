@@ -122,6 +122,12 @@ const router = createRouter({
       meta: { title: 'PDF转图片' },
     },
     {
+      path: '/convert/image-to-pdf',
+      name: 'image-to-pdf',
+      component: () => import('../views/convert/ImageToPdfView/ImageToPdfView.vue'),
+      meta: { title: '图片转PDF' },
+    },
+    {
       path: '/image/crop',
       name: 'image-crop',
       component: () => import('../views/image/ImageCropView/ImageCropView.vue'),

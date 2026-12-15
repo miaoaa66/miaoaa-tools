@@ -90,6 +90,10 @@ export const menuList = [
         key: '/convert/pdf-to-image',
         label: 'PDF转图片',
       },
+      {
+        key: '/convert/image-to-pdf',
+        label: '图片转PDF',
+      },
     ],
   },
   {
