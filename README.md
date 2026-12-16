@@ -17,6 +17,19 @@
 
 > 其余形态的使用截图、各端安装图示与商店上架流程，见对应子目录 README。
 
+## 线上商店
+
+三种插件形态均已发布到线上商店，可直接搜索安装（所有工具仍在本地离线运行，数据不上传）：
+
+| 形态 | 线上商店地址 |
+| --- | --- |
+| **浏览器插件** · Edge | [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/miaoaa-tools/pdccmpobgeojpfnjanpjgghekpkajeip) |
+| **浏览器插件** · Firefox | [Firefox Add-ons（AMO）](https://addons.mozilla.org/zh-CN/firefox/addon/miaoaa-tools/) |
+| **VSCode 插件** | [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=miaoaa.miaoaa-tools-vscode) |
+| **uTools 插件** | [uTools 插件市场](https://www.u-tools.cn/plugins/detail/miaoaa-tools-utools/) |
+
+> 需要离线安装包或从源码构建，见下方[下载与安装](#下载与安装)。
+
 ## 下载与安装
 
 最新版安装包见 [Gitee Releases](https://gitee.com/miaoaa66/miaoaa-tools/releases)（主仓库）或 [GitHub Releases](https://github.com/miaoaa66/miaoaa-tools/releases)（镜像）。每个版本附带以下文件，文件名中的 `<version>` 即版本号（当前为 `1.4.0`）：
