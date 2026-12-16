@@ -2,3 +2,5 @@
 .idea
 .trae
 .workbuddy
+node_modules/
+release/

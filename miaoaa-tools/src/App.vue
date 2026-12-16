@@ -73,6 +73,17 @@
           </el-menu-item>
         </template>
       </el-menu>
+      <div class="sidebar-footer">
+        <span class="sidebar-version" title="当前版本">v{{ appVersion }}</span>
+        <a
+          class="sidebar-feedback"
+          href="https://gitee.com/miaoaa66/miaoaa-tools/issues"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          意见反馈
+        </a>
+      </div>
     </aside>
     <main class="layout-content" ref="contentRef">
       <FullscreenButton :target="contentRef" />
@@ -101,6 +112,9 @@ const themeColor = computed(() => themeStore.themeColor)
 const setThemeColor = (color) => themeStore.setThemeColor(color)
 
 const activeMenu = computed(() => route.path)
+
+// 构建时由 vite.config.js 注入，取自 package.json 的 version
+const appVersion = __APP_VERSION__
 
 const handleLogoClick = () => {
   router.push('/')
@@ -235,6 +249,38 @@ const contentRef = ref(null)
 
 .side-menu:not(.el-menu--collapse) {
   /* width: 220px; */
+}
+
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+  padding: 10px 20px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--sidebar-text);
+  border-top: 1px solid var(--sidebar-logo-border);
+  user-select: none;
+}
+
+.sidebar-version,
+.sidebar-feedback {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-feedback {
+  flex-shrink: 0;
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.sidebar-feedback:hover {
+  color: var(--sidebar-text-active);
 }
 
 /* 二级菜单文本与一级菜单（图标后）文本左对齐：20(padding) + 24(icon) + 5(gap) = 49px */

@@ -16,6 +16,8 @@ export default defineConfig([
     languageOptions: {
       globals: {
         ...globals.browser,
+        // 构建期由 vite.config.js define 注入
+        __APP_VERSION__: 'readonly',
       },
     },
   },

@@ -1,0 +1,14 @@
+{
+  "name": "miaoaa-tools-workspace",
+  "version": "1.4.0",
+  "private": true,
+  "description": "仓库级发版脚本入口（版本号同步、一键打包），不发布到 npm",
+  "scripts": {
+    "bump": "node scripts/bump-version.mjs",
+    "bump:check": "node scripts/bump-version.mjs --check",
+    "release": "node scripts/release.mjs"
+  },
+  "engines": {
+    "node": "^22.18.0 || >=24.12.0"
+  }
+}

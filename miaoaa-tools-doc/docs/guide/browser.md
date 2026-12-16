@@ -30,9 +30,11 @@ npm run package:firefox   # 只出 Firefox
 
 > 提示：zip 分发包需先解压，再按第 3 步加载解压后的目录。
 
+官方说明：[Chrome 加载已解压的扩展](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked) · [Edge 旁加载扩展](https://learn.microsoft.com/microsoft-edge/extensions/getting-started/extension-sideloading)。
+
 ## 安装 —— Firefox
 
-Firefox 正式版**强制附加组件签名**，没有「加载已解压的扩展程序」入口，分两种情况。
+Firefox 正式版**强制附加组件签名**，没有「加载已解压的扩展程序」入口，分两种情况。官方说明：[临时安装扩展](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/) · [签名与分发](https://extensionworkshop.com/documentation/publish/signing-and-distribution-overview/)。
 
 **临时使用（无需签名，重启失效）**
 
@@ -63,12 +65,13 @@ export WEB_EXT_API_SECRET="xxxxxxxx"
 $env:WEB_EXT_API_KEY="user:xxxxx:xxx"
 $env:WEB_EXT_API_SECRET="xxxxxxxx"
 
-npm run sign:firefox
+npm run sign:firefox         # unlisted：只签名，自行分发
+npm run sign:firefox:listed  # listed：提交 AMO 商店审核
 ```
 
 签名后的 xpi 输出到 `web-ext-artifacts/`。
 
-> 产物是压缩过的 bundle，AMO 审核通常会要求补交可读源码（`--upload-source-code`），附上仓库源码 zip 并注明构建命令 `npm run build`。仅本地调试不必签名，用上面的 `about:debugging` 临时载入即可。
+> 产物是压缩过的 bundle，AMO 审核通常会要求补交可读源码（[官方源码提交说明](https://extensionworkshop.com/documentation/publish/source-code-submission/)），附上仓库源码 zip 并注明构建命令 `npm run build`。仅本地调试不必签名，用 `about:debugging` 临时载入即可（[官方临时安装说明](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/)）。
 
 ## 本地校验
 
@@ -77,12 +80,20 @@ npx web-ext lint --source-dir dist-firefox   # AMO 同款静态校验
 npx web-ext run  --source-dir dist-firefox   # 起临时 Firefox 配置调试
 ```
 
+参数见官方 [web-ext 命令参考](https://extensionworkshop.com/documentation/develop/web-ext-command-reference/)。
+
 ## 兼容性
 
 - 扩展页 CSP 为 `script-src 'self' 'wasm-unsafe-eval'`，两个浏览器都接受（pdf.js 的 wasm 依赖它）。
 - 路由用 hash 模式、构建产物用相对路径，Firefox 的 `moz-extension://<随机 UUID>/` 源下同样可加载。
 - 音视频工具依赖 WebCodecs（Firefox 130+ 提供）。
-- `strict_min_version` 定为 140（ESR）：`data_collection_permissions` 数据收集声明自 Firefox 140 起才被识别，比 WebCodecs 的 130 更高，取两者较大值。
+- `strict_min_version` 定为 140（ESR）：`data_collection_permissions` 数据收集声明自 Firefox 140 起才被识别（[官方说明](https://extensionworkshop.com/documentation/develop/firefox-builtin-data-consent)），比 WebCodecs 的 130 更高，取两者较大值。
+
+## 发布到商店
+
+账号资质、审核时效与回滚操作以官方文档为准：Chrome [注册](https://developer.chrome.com/docs/webstore/register) / [发布](https://developer.chrome.com/docs/webstore/publish) / [回滚](https://developer.chrome.com/docs/webstore/rollback)；Edge [注册](https://learn.microsoft.com/microsoft-edge/extensions/publish/create-dev-account) / [发布](https://learn.microsoft.com/microsoft-edge/extensions/publish/publish-extension) / [更新与下架](https://learn.microsoft.com/microsoft-edge/extensions/update/update-extension)；AMO [提交附加组件](https://extensionworkshop.com/documentation/publish/submitting-an-add-on/) / [源码提交](https://extensionworkshop.com/documentation/publish/source-code-submission/) / [版本回滚](https://extensionworkshop.com/documentation/publish/version-rollback/)。
+
+本项目注意点：三个渠道都要求版本号严格递增；Chrome / Edge 共用 Chromium zip；Firefox 上架 AMO 用 `npm run sign:firefox:listed`，自行分发用 `npm run sign:firefox`；Chrome 与 AMO 支持版本回滚，Edge 无回滚只能升版本号重提；AMO 审核可能要求补交源码 zip。详见仓库 [miaoaa-tools-browser/README.md](https://gitee.com/miaoaa66/miaoaa-tools/blob/master/miaoaa-tools-browser/README.md)。
 
 ## 技术栈
 

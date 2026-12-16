@@ -2,9 +2,13 @@
   "name": "miaoaa-tools-vscode",
   "displayName": "Miaoaa Tools",
   "description": "Miaoaa Tools：集成图片/格式/代码/音视频等离线工具的 VSCode 插件，默认显示在底部面板，可拖到主侧边栏或辅助侧边栏。",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "publisher": "miaoaa",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://gitee.com/miaoaa66/miaoaa-tools.git"
+  },
   "icon": "media/logo.png",
   "engines": {
     "vscode": "^1.85.0"
@@ -47,7 +51,7 @@
     "build": "node esbuild.js",
     "sync": "node scripts/sync-webview.js",
     "vscode:prepublish": "npm run sync && npm run build",
-    "package": "npm run vscode:prepublish && vsce package --allow-missing-repository"
+    "package": "npm run vscode:prepublish && vsce package"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

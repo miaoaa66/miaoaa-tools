@@ -31,26 +31,23 @@ npm run package # 构建 miaoaa-tools Web → 组装 dist/（不再产出 .upx�
 
 - `--no-build` 跳过 Web 构建（复用 `miaoaa-tools/dist` 现有产物）
 
-## 打包 .upxs（官方流程）
+## 打包 .upxs
 
-1. 打开「uTools 开发者工具」（uTools 搜索框输入「uTools 开发者工具」安装）。
-2. 新建项目 → 填应用信息、勾选协议 → 确定。
-3. 项目「应用开发」界面 → 「选择工程 plugin.json 文件夹」→ 选 `miaoaa-tools-utools/dist/plugin.json`。
-4. 点「开启运行」验证（退出后可在 uTools 搜索框输入 `miaoaa` / `工具` 测试）。
-5. 回到开发者工具 → 点「打包 UPXS」→ 填版本号 `1.3.0` → 另存为 `miaoaa-tools-utools-1.3.0.upxs`。
+`.upxs` 只能由「uTools 开发者工具」打包（无命令行工具），步骤以官方文档为准：[打包为离线安装包](https://u-tools.online/docs/developer/basic/offline-plugin.html)。
+
+本项目对应操作：开发者工具新建项目 → 选择 `miaoaa-tools-utools/dist/plugin.json` → 开启运行自测 →「打包」并填写版本号。
 
 ## 安装 .upxs
 
-任选其一：
-
-- **方式 A**：在文件资源管理器中，鼠标左键单击选中 `miaoaa-tools-utools-1.3.0.upxs`，再按**鼠标中键**（超级面板默认触发键，未修改设置时）呼出超级面板 → 点「安装插件应用」。若超级面板已关闭，改用方式 B。
-- **方式 B**：复制 `.upxs` 文件，按 `Alt + Space`（uTools 默认全局快捷键，未修改设置时）呼出搜索框，粘贴 → 选「安装插件应用」。
-
-安装时弹安全提示（离线包特性），确认即可。
+以官方 FAQ 为准：[如何离线安装插件应用](https://www.u-tools.cn/plugins/topic/48)（复制 `.upxs` 后 `Alt + Space` 粘贴安装；开启了超级面板的也可选中文件按鼠标中键安装）。
 
 ## 使用
 
 在 uTools 搜索框输入 `miaoaa` / `toolbox` / `工具` / `工具集`（中文支持拼音及首字母），回车即打开完整工具箱。
+
+## 发布到插件市场
+
+以官方文档为准：[发布到应用市场](https://u-tools.online/docs/developer/basic/publish-plugin.html)。本项目注意点：开发者工具里打包与发布两处版本号互不关联，且需与根目录版本同步递增；静态资源须全部打包在 `dist/` 内；出错只能发新版本覆盖（官方未提供回滚），建议保留各版本 `.upxs` 以便本地回退。协议与下线规则见 [uTools 开发者协议](https://u.tools/docs/dev.html)。
 
 ## 受限能力
 

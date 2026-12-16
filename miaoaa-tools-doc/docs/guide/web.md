@@ -32,6 +32,10 @@ npm run preview    # 预览生产版本
 npm run lint       # 代码检查并自动修复
 ```
 
+## 部署
+
+`npm run build` 产出的 `dist/` 是纯静态文件（相对路径 + hash 路由），可部署到任意静态托管（Nginx、对象存储、Pages 等），无需服务端。本目录同时是浏览器插件、VSCode 插件、uTools 插件的 Webview 内容来源，其余形态打包时会复用此产物。各形态安装包见 [Gitee Releases](https://gitee.com/miaoaa66/miaoaa-tools/releases)。
+
 ## 项目结构
 
 ```

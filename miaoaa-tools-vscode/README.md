@@ -33,9 +33,11 @@ npm run sync       # 仅重新构建 / 拷贝 webview 产物（不打包）
 npm run build      # 仅重新打包扩展端 TS
 ```
 
-打包产物为 `miaoaa-tools-vscode-<version>.vsix`，在 VSCode 扩展面板「从 VSIX 安装」即可。
+打包产物为 `miaoaa-tools-vscode-<version>.vsix`，在 VSCode 扩展面板「从 VSIX 安装」即可（[官方说明](https://code.visualstudio.com/docs/configure/extensions/extension-marketplace#_install-from-a-vsix)）。
 
-开发调试：用 VSCode 打开本目录，按 **F5** 启动 Extension Development Host（已配好 `.vscode/launch.json`）。
+发布到 VS Code Marketplace 的流程见文末「发布到 Marketplace」一节。
+
+开发调试：用 VSCode 打开本目录，按 **F5** 启动 Extension Development Host（已配好 `.vscode/launch.json`；官方教程：[Your First Extension](https://code.visualstudio.com/api/get-started/your-first-extension)）。
 
 ## 系统要求
 
@@ -44,7 +46,7 @@ npm run build      # 仅重新打包扩展端 TS
 
 ## 已知限制
 
-由于 VSCode Webview 的沙箱限制，部分浏览器能力不可用，扩展做了如下适配：
+由于 VSCode Webview 的沙箱限制（官方 [Webview 指南](https://code.visualstudio.com/api/extension-guides/webview)），部分浏览器能力不可用，扩展做了如下适配：
 
 | 功能 | 状态 | 说明 |
 |---|---|---|
@@ -76,3 +78,43 @@ MIT
 ## 反馈
 
 遇到问题或有建议，欢迎在项目仓库提交 Issue。
+
+## 发布到 Marketplace
+
+> 面向维护者，普通使用者可跳过。官方文档：[Publishing extensions](https://code.visualstudio.com/api/working-with-extensions/publishing-extension)，账号资质、字段校验、下架与删除规则均以官方为准。
+
+### 项目信息
+
+- `publisher` 为 `miaoaa`，需与 [发布者管理页](https://marketplace.visualstudio.com/manage) 的 Publisher ID 一致；ID 创建后不可改，`displayName` 全市场唯一。
+- `package.json` 已声明 `repository`（Gitee 主仓库地址）、`license`、`icon`（`media/logo.png`，PNG ≥128×128）。
+- 版本号由仓库根目录 `npm run bump -- <X.Y.Z>` 统一写入（基准为 `miaoaa-tools/package.json`），不要手改本目录 `package.json`。
+
+### 发布方式
+
+2026-12-01 起 Azure DevOps 全局 PAT 已停用，`vsce login` + PAT 不能再用于发布。三种可用方式：
+
+1. **网页上传**（最省事）：`npm run package` 生成 `miaoaa-tools-vscode-<version>.vsix`，在发布者管理页上传，通常数分钟生效。
+2. **GitHub Actions Trusted Publishing**：发布者页 → Trusted Publishing 新建策略（仓库 owner / 仓库名 / workflow 文件名 / 可选 environment）；工作流授予 `id-token: write` 后执行 `npx @vscode/vsce publish --oidc`。`vsce publish` 会自动跑 `vscode:prepublish`（同步 webview + 构建扩展端），无需手动打包。官方介绍：[Trusted Publishing for Visual Studio Marketplace](https://developer.microsoft.com/blog/trusted-publishing-visual-studio-marketplace/)。
+3. **Azure Pipelines + Entra ID 托管身份**：配置 WIF 服务连接后执行 `vsce publish --azure-credential`，步骤见官方文档。
+
+本地 `.vsix` 安装验证示意（扩展面板 → 右上角 `…` → 从 VSIX 安装）：
+
+![VSCode 从 VSIX 安装 1](https://gitee.com/miaoaa66/miaoaa-tools/raw/master/preview/vscode_install.png)
+![VSCode 从 VSIX 安装 2](https://gitee.com/miaoaa66/miaoaa-tools/raw/master/preview/vscode_install2.png)
+
+安装后效果（默认位于底部面板）：
+
+![VSCode 插件使用](https://gitee.com/miaoaa66/miaoaa-tools/raw/master/preview/vscode.png)
+
+### 本项目踩坑
+
+- vsce 只自动识别 GitHub / GitLab 主机。`repository` 指向 Gitee 时，README 中的相对路径链接或图片会报 `Couldn't detect the repository`，须写成绝对 https 地址（或打包时显式传 `--baseContentUrl` / `--baseImagesUrl`）。
+- README / CHANGELOG 的图片必须是 https 外链且不能是 SVG（受信徽章服务除外）；图标不能是 SVG。
+- 删除指定版本不可逆、版本号永久失效，且不能删除最新版本；只想停用请用 Unpublish 或 Deprecate，Remove 会永久占用扩展名。
+
+### 发布前检查清单
+
+- [ ] 仓库根目录 `npm run bump:check` 通过（全仓版本号与基准一致）
+- [ ] `npm run package`（或根目录 `npm run release`）通过，`.vsix` 本地安装验证正常
+- [ ] README 中链接与图片均为绝对 https 地址
+- [ ] 使用自动化发布时，Trusted Publishing 策略处于激活状态

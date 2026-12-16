@@ -42,11 +42,23 @@
 miaoaa-tools/
 ├── miaoaa-tools/          # Web 应用（Vue 3 + Vite + Element Plus）
 ├── miaoaa-tools-browser/  # 浏览器插件（Chrome / Edge / Firefox，MV3）
-├── miaoaa-tools-vscode/   # VSCode 插件（扩展外壳 + Webview 内嵌）
+├── miaoaa-tools-vscode/   # VSCode 插件（README 含 Marketplace 发布说明）
 ├── miaoaa-tools-utools/   # uTools 插件（plugin.json + Web 嵌入）
+├── miaoaa-tools-doc/      # 文档站点（VitePress）
+├── docs/design/           # 功能设计文档归档
+├── preview/               # README 与各端文档引用的截图
 ├── LICENSE
 └── README.md
 ```
+
+## 下载与发布
+
+- 安装包：各版本的 `.vsix` / `.zip` / `.xpi` / `.upxs` 与源码包见 [Gitee Releases](https://gitee.com/miaoaa66/miaoaa-tools/releases)（[GitHub Releases](https://github.com/miaoaa66/miaoaa-tools/releases) 为镜像）。
+- 版本变更记录：[CHANGELOG.md](https://gitee.com/miaoaa66/miaoaa-tools/blob/master/CHANGELOG.md)。
+- 维护者文档：
+  - 浏览器插件（Chrome / Edge / Firefox 上架、审核、回滚）：[miaoaa-tools-browser/README.md](https://gitee.com/miaoaa66/miaoaa-tools/blob/master/miaoaa-tools-browser/README.md)
+  - VSCode 插件（Marketplace 发布）：[miaoaa-tools-vscode/README.md](https://gitee.com/miaoaa66/miaoaa-tools/blob/master/miaoaa-tools-vscode/README.md)
+  - uTools 插件（`.upxs` 打包与上架）：[miaoaa-tools-utools/README.md](https://gitee.com/miaoaa66/miaoaa-tools/blob/master/miaoaa-tools-utools/README.md)
 
 ## 许可证
 
