@@ -8,7 +8,7 @@
 
 | 形态 | 说明 | 目录 | 详细文档 |
 | --- | --- | --- | --- |
-| **Web 应用** | Vue 3 + Vite + Element Plus 纯前端工具集，浏览器直接使用 | `miaoaa-tools/` | [Web 应用说明](./miaoaa-tools/README.md) |
+| **Web 应用** | Vue 3 + Vite + Element Plus 纯前端工具集，浏览器直接使用 · [在线体验](https://miaoaa-tools.2397163786.workers.dev/#/) | `miaoaa-tools/` | [Web 应用说明](./miaoaa-tools/README.md) |
 | **浏览器插件** | Chrome / Edge / Firefox 扩展（MV3），点击工具栏图标在新标签页打开工具集 | `miaoaa-tools-browser/` | [浏览器插件说明](./miaoaa-tools-browser/README.md) |
 | **VSCode 插件** | 嵌入底部面板 / 主侧边栏 / 辅助侧边栏（VSCode ≥ 1.85） | `miaoaa-tools-vscode/` | [使用说明](./miaoaa-tools-vscode/README.md) · [发布说明](./miaoaa-tools-vscode/README.md#发布到-marketplace) |
 | **uTools 插件** | 搜索框输入 `miaoaa` / `toolbox` / `工具` / `工具集` 唤起（uTools ≥ 5.0） | `miaoaa-tools-utools/` | [uTools 插件说明](./miaoaa-tools-utools/README.md) |
